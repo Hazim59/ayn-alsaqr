@@ -44,6 +44,7 @@
     <div class="screen" id="menu" hidden>
       <header class="top">
         <a class="ghost" href="../index.html">رجوع</a>
+        <button class="ghost gear" id="setBtn" type="button" aria-label="الإعدادات">⚙ الإعدادات</button>
         <div class="coins">
           <b id="coins">٠</b>
           <small>عملة</small>
@@ -125,6 +126,43 @@
       </div>
     </div>
 
+    <!-- settings -->
+    <div class="screen" id="sett" hidden>
+      <div class="card">
+        <h2>الإعدادات</h2>
+        <div class="opt">
+          <b>جودة الرسم</b>
+          <div class="segm" id="qSeg">
+            <button type="button" data-q="auto">تلقائي</button>
+            <button type="button" data-q="low">منخفضة</button>
+            <button type="button" data-q="mid">متوسطة</button>
+            <button type="button" data-q="high">عالية</button>
+          </div>
+          <small id="qNote"></small>
+        </div>
+        <div class="opt">
+          <b>التصويب بتحريك الجوال</b>
+          <div class="segm" id="gyroSeg">
+            <button type="button" data-v="0">مقفل</button>
+            <button type="button" data-v="1">شغّال</button>
+          </div>
+          <small id="gyroNote">حرّك الجوال عشان تصوّب، مثل ألعاب القنص الحديثة.</small>
+        </div>
+        <div class="opt">
+          <b>اهتزاز الجوال</b>
+          <div class="segm" id="vibSeg">
+            <button type="button" data-v="0">مقفل</button>
+            <button type="button" data-v="1">شغّال</button>
+          </div>
+        </div>
+        <div class="opt">
+          <b>حساسية التصويب</b>
+          <input type="range" id="sens" min="0.5" max="2" step="0.1" />
+        </div>
+        <button class="big" id="setBack" type="button">تم</button>
+      </div>
+    </div>
+
     <!-- in-game HUD -->
     <div id="hud" hidden>
       <div class="scope" id="scope">
@@ -168,6 +206,17 @@
       </div>
       <button class="gbtn scopeBtn" id="scopeBtn" type="button">منظار</button>
       <button class="gbtn fireBtn" id="fireBtn" type="button">إطلاق</button>
+      <button class="gbtn breathBtn" id="breathBtn" type="button">
+        كتم النفس
+        <i id="breathBar"></i>
+      </button>
+      <div class="range" id="range"></div>
+      <div class="hitm" id="hitm"></div>
+      <div class="kcam" id="kcam">
+        <i></i>
+        <i></i>
+        <b>كاميرا الرصاصة</b>
+      </div>
       <div class="toast" id="toast"></div>
       <div class="hurt" id="hurt"></div>
       <div class="rotate" id="rotate"><p>لف الجوال بالعرض للعب</p></div>
